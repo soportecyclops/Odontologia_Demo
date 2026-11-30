@@ -87,6 +87,7 @@ export function crearTiempo(cfg) {
   }
   function estadoLocal() {
     const a = ahoraBA(), dia = dow(a.y, a.m, a.d), min = a.h * 60 + a.mi;
+    if (cfg.estado) return cfg.estado({ dia, min, hh, DIAS });
     const ab = cfg.abreDia ? cfg.abreDia(dia) : ABRE, ci = cfg.cierraDia ? cfg.cierraDia(dia) : CIERRA;
     if (abierto(dia) && min >= ab && min < ci) return { on: true, txt: (cfg.textoAbierto || 'Abierto ahora') + ' · ' + (cfg.verbo || 'cerramos') + ' a las ' + hh(ci) };
     if (abierto(dia) && min < ab) return { on: false, txt: 'Cerrado · abrimos hoy a las ' + hh(ab) };
